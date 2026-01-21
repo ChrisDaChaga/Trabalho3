@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+
+<link rel="stylesheet" th:href="@{/bootstrap-5.1.3-dist/css/bootstrap.min.css}">
+<script th:src="@{/jquery-3.6.0-dist/jquery-3.6.0.min.js}"></script>
+<script th:src="@{/bootstrap-5.1.3-dist/js/bootstrap.min.js}"></script>
+
+
+
+<style>
+.mensagem {
+  color: red;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="row">  	
+    <div class="col">
+    	<h2>Cadastro de livro</h2>
+    	<div class="alert alert-success alert-dismissible fade show" th:if="${mensagem}">
+			<button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+			<span th:text="${mensagem}"></span>
+		</div>
+		<form action="#" th:action="@{/livro/salvar}" th:object="${livro}" method="post">
+			  
+			<div class="row mb-3">
+			    <label class="col-sm-1 col-form-label">Isbn:</label>
+			    <div class="col-sm-5">
+			    	<input class="form-control" type="text" th:field="*{isbn}"> 
+			    </div>
+			    <div class="col-sm-5"> 
+			    	<span class="mensagem" th:if="${#fields.hasErrors('isbn')}" th:errors="*{isbn}"></span>
+			    </div>				
+			</div>
+			
+			<div class="row mb-3">
+			    <label class="col-sm-1 col-form-label">Titulo</label>
+			    <div class="col-sm-3">
+			    	<input class="form-control" type="text" th:field="*{titulo}"> 
+			    </div>
+				<div class="col-sm-5"> 
+			    	<span class="mensagem" th:if="${#fields.hasErrors('titulo')}" th:errors="*{titulo}"></span>
+			    </div>
+			</div>
+			
+			
+			<div class="row mb-3">
+			    <label class="col-sm-1 col-form-label">Edição</label>
+			    <div class="col-sm-2">
+			    	<input class="form-control" type="text" th:field="*{edicao}"> 
+			    </div>
+				<div class="col-sm-5"> 
+			    	<span class="mensagem" th:if="${#fields.hasErrors('edicao')}" th:errors="*{edicao}"></span>
+			    </div>
+			</div>
+			
+			
+			<div class="row mb-3">
+			    <label class="col-sm-1 col-form-label">Publicação:</label>
+			    <div class="col-sm-2">
+			    	<input class="form-control" type="text" th:field="*{publicacao}"> 
+			    </div>
+				<div class="col-sm-5"> 
+			    	<span class="mensagem" th:if="${#fields.hasErrors('publicacao')}" th:errors="*{publicacao}"></span>
+			    </div>
+			</div>			
+			
+			<div class="row mb-3">
+			    <label class="col-sm-1 col-form-label">Descrição:</label>
+			    <div class="col-sm-2">
+			    	<input class="form-control" type="text" th:field="*{descricao}"> 
+			    </div>
+				<div class="col-sm-5"> 
+			    	<span class="mensagem" th:if="${#fields.hasErrors('descricao')}" th:errors="*{descricao}"></span>
+			    </div>
+			</div>
+			
+			
+			
+			<input  class="btn btn-primary" type="submit" value="Gravar"/>
+		</form>
+		
+    </div>
+</div>
+</div>
+
+</body>
+</html>

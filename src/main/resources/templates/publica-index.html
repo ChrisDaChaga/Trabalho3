@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html  xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Biblioteca</title>
+
+<link rel="stylesheet" th:href="@{/bootstrap-5.1.3-dist/css/bootstrap.min.css}">
+<script th:src="@{/jquery-3.6.0-dist/jquery-3.6.0.min.js}"></script>
+<script th:src="@{/bootstrap-5.1.3-dist/js/bootstrap.min.js}"></script>
+
+</head>
+<body>
+
+	<div class="container">
+		<div class="row">
+			<div class="col">
+				<div><br><center><h2 th:text="${msnBemVindo}"></h2></center></div>
+				<br>
+				<div>
+				<center>
+					<a class="btn btn-primary" href="/livro/novo">Novo Livro</a>
+					<a class="btn btn-primary" href="/cliente/novo">Novo Cliente</a>
+					<a class="btn btn-primary" href="/cliente/listar">Listas de Cliente</a>
+					<a class="btn btn-primary" href="/livro/listar">Litas de Livros</a>
+				</center>
+				</div>
+				
+			</div>
+		</div>
+	</div>	
+	
+	
+	
+									
+</body>
