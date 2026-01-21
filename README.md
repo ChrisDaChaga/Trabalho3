@@ -1,1 +1,1 @@
-CRUD para uma livraria, usando rest
+CRUD para uma livraria, usando MAVEN + PGSQL
